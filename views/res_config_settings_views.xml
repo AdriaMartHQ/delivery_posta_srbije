@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_posta_srbije" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.delivery.posta.srbije</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='shipping_connectors_setting_container']" position="inside">
+                <setting id="posta_srbije_credentials"
+                         string="Pošta Srbije"
+                         help="Configure credentials for the Pošta Srbije WSP REST API. Separate TEST and PROD credentials — the delivery carrier record's 'Environment' flag selects which pair is used at runtime.">
+                    <div class="content-group">
+                        <div class="row mt16">
+                            <label for="posta_srbije_ext_brend" class="col-lg-3 o_light_label"/>
+                            <field name="posta_srbije_ext_brend"/>
+                        </div>
+                        <div class="row">
+                            <label for="posta_srbije_ext_magacin" class="col-lg-3 o_light_label"/>
+                            <field name="posta_srbije_ext_magacin"/>
+                        </div>
+                        <div class="row mt16">
+                            <label for="posta_srbije_username_test" class="col-lg-3 o_light_label"/>
+                            <field name="posta_srbije_username_test" placeholder="b2b@example.rs"/>
+                        </div>
+                        <div class="row">
+                            <label for="posta_srbije_password_test" class="col-lg-3 o_light_label"/>
+                            <field name="posta_srbije_password_test" password="True"/>
+                        </div>
+                        <div class="row mt16">
+                            <label for="posta_srbije_username_prod" class="col-lg-3 o_light_label"/>
+                            <field name="posta_srbije_username_prod"/>
+                        </div>
+                        <div class="row">
+                            <label for="posta_srbije_password_prod" class="col-lg-3 o_light_label"/>
+                            <field name="posta_srbije_password_prod" password="True"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

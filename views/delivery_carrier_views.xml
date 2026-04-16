@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The base delivery.carrier form already exposes Production/Test and
+        Debug toggle buttons for every delivery_type other than 'fixed' and
+        'base_on_rule', so selecting 'Pošta Srbije' automatically makes
+        those buttons visible. We only need to inject our provider-specific
+        field (IdRukovanje) alongside product_id.
+    -->
+    <record id="view_delivery_carrier_form_posta_srbije" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.posta.srbije</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="posta_srbije_id_rukovanje"
+                       invisible="delivery_type != 'posta_srbije'"
+                       required="delivery_type == 'posta_srbije'"/>
+            </field>
+        </field>
+    </record>
+</odoo>
